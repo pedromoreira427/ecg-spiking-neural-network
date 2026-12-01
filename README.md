@@ -1,21 +1,17 @@
-# CardioIA: Regressão Logística x Rede Neuromórfica LIF em ECG (Fase 3, Ir Além 2)
+# Rede neuromórfica (LIF) vs. regressão logística em ECG
 
-Compara um classificador tradicional (**regressão logística**) com uma rede de neurônios **Leaky Integrate-and-Fire (LIF)**, que trabalha com pulsos como um chip neuromórfico, na tarefa de classificar batimentos de ECG em **normal** ou **anormal**. A rede LIF foi escrita só com NumPy, incluindo o treino.
+**Uma rede de neurônios pulsantes escrita do zero em NumPy (forward, BPTT com gradiente substituto e Adam) que classifica batimentos cardíacos com 91% de acurácia, contra 78% do baseline.**
 
-## 👨‍🎓 Integrante
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-- Pedro Gustavo França Moreira (RM: 568262)
+## ✨ Destaques
 
-## 👩‍🏫 Professores
+- **Rede LIF sem framework de deep learning:** neurônios Leaky Integrate-and-Fire, codificação do sinal em spikes e treino por retropropagação no tempo, tudo implementado à mão.
+- **F1 de 0,937 na classe anormal** (recall 92,8%) contra 0,839 da regressão logística, em 2.183 batimentos de teste.
+- **Experimento de controle** que separa o ganho da codificação em spikes (81,4%) do ganho da dinâmica neural (91,0%).
+- **Análise de custo honesta:** ~420 mil operações por batimento em CPU contra ~19,5 mil se executada orientada a eventos, como num chip neuromórfico.
 
-- Tutor(a): Sabrina Otoni
-- Coordenador(a): André Godoi
-
-## 🎥 Vídeo de demonstração
-
-**Link (YouTube, não listado):** https://youtu.be/9ytPMF_4ls8
-
-Em 3min55: os dados, o neurônio LIF, a codificação em pulsos, o treino, os resultados no teste, o controle e a análise crítica de custo e limitações.
+![matrizes de confusão](figuras/05_matrizes_confusao.png)
 
 ## 📄 Relatório
 
@@ -86,3 +82,21 @@ Use *Kernel > Restart & Run All*. Roda em CPU, sem TensorFlow, em 1 a 2 minutos 
 - Poucas configurações da LIF testadas na validação.
 - A rede LIF é simulada em CPU (arquitetura Von Neumann). A vantagem de energia de uma SNN só aparece em hardware neuromórfico; a contagem de eventos é uma estimativa, não uma medição.
 - Projeto acadêmico, não usar para diagnóstico.
+
+---
+
+## 🎓 Contexto acadêmico
+
+Projeto do curso de Inteligência Artificial da FIAP (CardioIA, Fase 3, atividade extra "Ir Além 2").
+
+Tutora: Sabrina Otoni · Coordenador: André Godoi
+
+Vídeo de demonstração: https://youtu.be/9ytPMF_4ls8
+
+## 👤 Autor
+
+**Pedro Gustavo França Moreira** · [LinkedIn](https://www.linkedin.com/in/pedrogu-moreira) · [GitHub](https://github.com/pedromoreira427)
+
+## 📄 Licença
+
+Código sob licença [MIT](LICENSE).
